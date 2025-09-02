@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using ZodiacApp.Models;
 
 namespace ZodiacApp.Pages;
 
@@ -14,6 +15,13 @@ public class IndexModel : PageModel
 
     public void OnGet()
     {
+        ViewData["queen"] = "Queen Elizabeth";
+    }
 
+    public void OnPost()
+    {
+        int iyear = Convert.ToInt32(Request.Form["iyear"]);
+        Zodiac zod = Utils.GetZodiac(iyear);
+        ViewData["zod"] = zod.ToString();
     }
 }
