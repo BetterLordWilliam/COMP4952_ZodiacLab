@@ -26,7 +26,7 @@ public class Utils
     {
         if (number > CURRENT_YEAR || number < TOO_SMALL)
         {
-            throw new Exception($"The year is not valid. Must be between {TOO_SMALL} and {DateTime.Now.Year}"); 
+            throw new Exception($"The year is not valid. Must be between {TOO_SMALL} and {CURRENT_YEAR}."); 
         }
 
         int remainder = number % 12;

@@ -19,22 +19,21 @@
         </div>
     </form>
     <br />
-    <div class="text-center">
-        @if (@Model.Result != null)
+    @if (@Model.Result != null)
+    {
+        <div class="mx-auto alert alert-success w-25 text-center" role="alert">
+            <p>Your zodiac is <b>@Model.Result.Name</b></p>
+            <img src="@Model.Result.Image" alt="Image could not be found."/>
+        </div>
+    }
+    else
+    {
+        if(@Model.Sub)
         {
-            <div class="alert alert-success text-left" role="alert">
-                <p>Your zodiac is <b>@Model.Result.Name</b></p>
-                <img src="@Model.Result.Image" alt="Image could not be found."/>
+            <div class="mx-auto alert alert-danger w-25 text-center" role="alert">
+                <p>@Model.EMessage</p>
+                <p>Please try again.</p>
             </div>
         }
-        else
-        {
-            if(@Model.Sub)
-            {
-                <div class="alert alert-danger" role="alert">
-                    <p>@Model.EMessage, please try again.</p>
-                </div>
-            }
-        }
-    </div>
+    }
 </div>
