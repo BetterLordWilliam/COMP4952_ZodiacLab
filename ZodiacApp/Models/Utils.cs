@@ -5,7 +5,7 @@ namespace ZodiacApp.Models;
 public class Utils
 {
     private static readonly int TOO_SMALL = 1900;
-    private static readonly int CURRENT_YEAR = DateTime.Now.Year;
+    private static readonly int CURRENT_YEAR = DateTime.Now.Year + 1;
 
     private static Zodiac[] zodiacs = [
         new Zodiac("./images/monkey.png", "Monkey"),
