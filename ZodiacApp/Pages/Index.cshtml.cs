@@ -7,6 +7,8 @@ namespace ZodiacApp.Pages;
 public class IndexModel : PageModel
 {
     private readonly ILogger<IndexModel> _logger;
+    public bool Sub = false;
+    public Zodiac? Result { get; set; }
 
     public IndexModel(ILogger<IndexModel> logger)
     {
@@ -18,10 +20,23 @@ public class IndexModel : PageModel
         ViewData["queen"] = "Queen Elizabeth";
     }
 
-    public void OnPost()
+    public void OnPost(ZodiacSubmission zs)
     {
-        int iyear = Convert.ToInt32(Request.Form["iyear"]);
-        Zodiac zod = Utils.GetZodiac(iyear);
-        ViewData["zod"] = zod.ToString();
+        try
+        {
+            _logger.LogInformation(zs.Year.ToString());
+            Zodiac zod = Utils.GetZodiac(zs.Year);
+            _logger.LogInformation(zod.ToString());
+            Result = zod;
+        }
+        catch (Exception e)
+        {
+            _logger.LogInformation(e.Message);
+            Result = null;
+        }
+        finally
+        {
+            Sub = true;
+        }
     }
 }
