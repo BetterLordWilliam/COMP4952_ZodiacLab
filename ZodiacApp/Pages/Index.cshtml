@@ -4,35 +4,36 @@
     ViewData["Title"] = "Home page";
 }
 
-<div class="text-center">
+<div>
     <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-    <h2>@ViewData["queen"]</h2>
+    <p>Find out the zodiac sign for a year that you give this form.</p>
     <form method="post">
         <div class="form-group">
             <label for="Year">Year</label>
-            <input type="number" name="Year" required></input>
+            <input class="form-control" type="number" name="Year" value=""></input>
         </div>
         <div class="form-group">
-            <input type="submit" value="Submit Form" asp-page-handler="Submit"></input>
-            <input type="reset" value="Clear Form"></input>
+            <button class="btn btn-primary" type="submit" asp-page-handler="FormSubmit">Get zodiac</button>
+            <button class="btn btn-success" asp-page-handler="FormReset">Clear</button>
         </div>
     </form>
     <br />
-    @if (@Model.Result != null)
-    {
-        <div class="alert alert-success" role="alert">
-            <p>Your zodiac is <b>@Model.Result.Name</b></p>
-            <img src="@Model.Result.Image" alt="Image could not be found."/>
-        </div>
-    }
-    else
-    {
-        if(@Model.Sub == true)
+    <div class="text-center">
+        @if (@Model.Result != null)
         {
-            <div class="alert alert-danger" role="alert">
-                <p>Bad year</p>
+            <div class="alert alert-success text-left" role="alert">
+                <p>Your zodiac is <b>@Model.Result.Name</b></p>
+                <img src="@Model.Result.Image" alt="Image could not be found."/>
             </div>
         }
-    }
+        else
+        {
+            if(@Model.Sub)
+            {
+                <div class="alert alert-danger" role="alert">
+                    <p>@Model.EMessage, please try again.</p>
+                </div>
+            }
+        }
+    </div>
 </div>
