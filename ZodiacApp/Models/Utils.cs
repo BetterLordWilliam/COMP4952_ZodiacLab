@@ -14,7 +14,7 @@ public class Utils
         new Zodiac("./images/pig.png" ,"Pig"),
         new Zodiac("./images/rat.png" ,"Rat"),
         new Zodiac("./images/ox.png" ,"Ox"),
-        new Zodiac("./images/tigger.png" ,"Tigger"),
+        new Zodiac("./images/tiger.png" ,"Tigger"),
         new Zodiac("./images/rabbit.png" ,"Rabbit"),
         new Zodiac("./images/dragon.png" ,"Dragon"),
         new Zodiac("./images/snake.png" ,"Snake"),

@@ -21,7 +21,7 @@
     <br />
     @if (@Model.Result != null)
     {
-        <div class="mx-auto alert alert-success w-25 text-center" role="alert">
+        <div class="mx-auto alert alert-success min-width text-center" style="max-width: 20em;" role="alert">
             <p>Your zodiac is <b>@Model.Result.Name</b></p>
             <img src="@Model.Result.Image" alt="Image could not be found."/>
         </div>
@@ -30,7 +30,7 @@
     {
         if(@Model.Sub)
         {
-            <div class="mx-auto alert alert-danger w-25 text-center" role="alert">
+            <div class="mx-auto alert alert-danger min-width text-center" style="max-width: 20em;" role="alert">
                 <p>@Model.EMessage</p>
                 <p>Please try again.</p>
             </div>
